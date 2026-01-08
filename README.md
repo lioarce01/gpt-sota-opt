@@ -192,7 +192,7 @@ Every module includes:
 
 ## Requirements
 
-- Python 3.12+
+- Python 3.12nnnnnnnn+
 - NVIDIA GPU with 12GB+ VRAM (RTX 5070, RTX 3060, etc.)
 - CUDA 12.8+ driver (version 570+)
 - 32GB RAM recommended
@@ -200,5 +200,3 @@ Every module includes:
 ---
 
 **Built for education and research** | Modern architecture with clean, documented code
-
-For detailed setup instructions, see [SETUP.md](SETUP.md)
