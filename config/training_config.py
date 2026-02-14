@@ -174,12 +174,30 @@ LONG_CONFIG = TrainingConfig(
     use_wandb=True,
 )
 
+# Large model on 12GB VRAM (use with --model_config large)
+# Small batch + high gradient accumulation to fit 350M params
+LARGE_12GB_CONFIG = TrainingConfig(
+    batch_size=2,
+    gradient_accumulation_steps=32,  # Effective batch size: 64
+    max_steps=100000,
+    eval_interval=1000,
+    save_interval=5000,
+    log_interval=10,
+    learning_rate=3e-4,
+    warmup_steps=2000,
+    use_amp=True,
+    amp_dtype="bfloat16",
+    gradient_checkpointing=True,
+    use_wandb=True,
+)
+
 CONFIGS = {
     "test": TEST_CONFIG,
     "dev": DEV_CONFIG,
     "standard": STANDARD_CONFIG,
     "high_throughput": HIGH_THROUGHPUT_CONFIG,
     "long": LONG_CONFIG,
+    "large_12gb": LARGE_12GB_CONFIG,
 }
 
 

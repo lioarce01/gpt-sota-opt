@@ -77,7 +77,7 @@ MEDIUM_CONFIG = ModelConfig(
     dropout=0.0,
 )
 
-# Large model (~350M params) - Requires more VRAM or gradient checkpointing
+# Large model (~350M params) - Use batch_size 2-4 and gradient checkpointing on 12GB
 LARGE_CONFIG = ModelConfig(
     vocab_size=50304,
     max_seq_len=2048,
@@ -88,12 +88,24 @@ LARGE_CONFIG = ModelConfig(
     dropout=0.0,
 )
 
+# XLarge model (~500M params) - Needs 16-24GB VRAM (batch_size 1-2, seq 1024-2048)
+XLARGE_CONFIG = ModelConfig(
+    vocab_size=50304,
+    max_seq_len=2048,
+    dim=1280,
+    n_layers=24,
+    n_heads=20,
+    n_kv_heads=4,
+    dropout=0.0,
+)
+
 # Mapping of config names to configs
 CONFIGS = {
     "tiny": TINY_CONFIG,
     "small": SMALL_CONFIG,
     "medium": MEDIUM_CONFIG,
     "large": LARGE_CONFIG,
+    "xlarge": XLARGE_CONFIG,
 }
 
 
@@ -102,7 +114,7 @@ def get_model_config(name: str = "medium") -> ModelConfig:
     Get a pre-defined model configuration by name.
     
     Args:
-        name: Name of the configuration ("tiny", "small", "medium", "large")
+        name: Name of the configuration ("tiny", "small", "medium", "large", "xlarge")
     
     Returns:
         ModelConfig instance

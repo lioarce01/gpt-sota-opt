@@ -85,7 +85,7 @@ class Trainer:
         # Mixed precision training
         self.use_amp = config.get('use_amp', True)
         self.amp_dtype = getattr(torch, config.get('amp_dtype', 'bfloat16'))
-        self.scaler = torch.cuda.amp.GradScaler(enabled=(self.amp_dtype == torch.float16))
+        self.scaler = torch.amp.GradScaler('cuda',enabled=(self.amp_dtype == torch.float16))
         
         # Training state
         self.current_step = 0

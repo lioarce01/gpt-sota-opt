@@ -14,12 +14,15 @@ A production-ready GPT implementation with state-of-the-art optimizations: GQA, 
 
 ## Model Sizes
 
-| Size | Parameters | Layers | VRAM | Training Time (RTX 5070) |
-|------|-----------|--------|------|-------------------------|
-| Tiny | ~10M | 4 | 2GB | 30 min |
+| Size | Parameters | Layers | VRAM (training) | Notes |
+|------|-----------|--------|-----------------|--------|
+| Tiny | ~10M | 4 | 2GB | Quick tests |
 | Small | ~50M | 8 | 4GB | 2-3 hrs |
-| Medium | ~125M | 12 | 10GB | 12-24 hrs |
-| Large | ~350M | 24 | 18GB | 2-3 days |
+| Medium | ~125M | 12 | 10GB | Best for 12GB (standard config) |
+| Large | ~350M | 24 | 12GB* | Use `large_12gb` training config |
+| XLarge | ~500M | 24 | 16-24GB | Needs more VRAM or batch_size=1 |
+
+\* Large on 12GB: use `--training_config large_12gb` (batch_size 2, gradient checkpointing).
 
 ## Quick Start
 
@@ -44,6 +47,12 @@ python train.py --model_config medium --training_config standard
 
 # Quick test (30 minutes)
 python train.py --model_config tiny --training_config test --num_samples 100 --no_wandb
+
+# Bigger model: 350M params on 12GB VRAM
+python train.py --model_config large --training_config large_12gb --no_wandb
+
+# 500M params (needs 16-24GB VRAM; reduce batch_size if OOM)
+python train.py --model_config xlarge --training_config large_12gb --batch_size 1 --no_wandb
 ```
 
 ### Generation
@@ -192,7 +201,7 @@ Every module includes:
 
 ## Requirements
 
-- Python 3.12nnnnnnnn+
+- Python 3.12+
 - NVIDIA GPU with 12GB+ VRAM (RTX 5070, RTX 3060, etc.)
 - CUDA 12.8+ driver (version 570+)
 - 32GB RAM recommended

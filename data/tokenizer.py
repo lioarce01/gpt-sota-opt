@@ -59,6 +59,10 @@ def get_tokenizer(cache_dir: str = None) -> GPT2TokenizerFast:
     assert len(tokenizer) == target_vocab_size, \
         f"Tokenizer vocab size is {len(tokenizer)}, expected {target_vocab_size}"
     
+    # GPT-2 default is 1024. Set high so encoding long conversations (e.g. 10k+ tokens) doesn't warn.
+    # Dataset packing still truncates to the model's max_seq_len when building sequences.
+    tokenizer.model_max_length = 1_000_000
+    
     return tokenizer
 
 
